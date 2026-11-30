@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Explore the Trail | Eco Adventure Grafton</title>
+<meta name="description" content="Interactive trail map, hike time, elevation and visitor ratings for the Manzion Waterfall hike.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%BF%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=Newsreader:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="explore">
+<header><nav aria-label="Main">
+<b>Eco Adventure Grafton</b>
+<a href="index.html" data-v="home">Home</a><a href="explore.html" data-v="explore">Explore Trail</a><a href="guide.html" data-v="guide">Book Guide</a><a href="about.html" data-v="about">About</a><a href="contact.html" data-v="contact">Contact</a><a class="cta" href="book.html" data-v="book">Book Now</a>
+</nav></header>
+<main>
+<section><h1 style="font-size:2.6rem">Live trail and waterfall map</h1>
+<div class="stats"><button class="stat" data-t="elev"><b id="st-e"></b><span>Elevation</span></button><button class="stat" data-t="time"><b id="st-t"></b><span>Hike time</span></button><button class="stat" data-t="rate"><b id="st-r"></b><span>Visitor rating</span></button></div>
+<div id="sp" class="card" aria-live="polite" style="margin-bottom:1rem"></div>
+<div class="map" style="margin-top:1rem">
+<div><div class="mapbox" id="mapbox"><svg viewBox="0 0 600 420" id="msvg" role="img" aria-label="Trail map from trailhead to Main Cascade">
+<rect width="600" height="420" fill="var(--soft)"/>
+<image id="mapimg" href="images/trail-map.jpg" x="0" y="0" width="600" height="420" preserveAspectRatio="xMidYMid slice"/>
+<rect width="600" height="420" fill="#04122b" opacity=".12"/>
+<path id="r-easy" d="M70 360 C150 330 220 300 300 270 S430 200 520 90" stroke="var(--green)" stroke-width="5" fill="none" stroke-dasharray="2 9" stroke-linecap="round"/>
+<path id="r-mod" d="M70 360 C130 250 240 250 300 200 S470 150 520 90" stroke="var(--clay)" stroke-width="5" fill="none" stroke-dasharray="2 9" stroke-linecap="round" opacity=".25"/>
+<path id="r-hard" d="M70 360 C60 250 200 160 260 130 S420 60 520 90" stroke="#d8e8dd" stroke-width="5" fill="none" stroke-dasharray="2 9" stroke-linecap="round" opacity=".25"/>
+<g id="pins"></g></svg><div class="tip" id="tip"></div><div class="zoom"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button><button id="zr" aria-label="Reset map">⟲</button></div></div>
+<div id="sd" class="card" style="margin-top:1rem" aria-live="polite"></div>
+<div class="row" style="margin-top:.8rem"><a class="btn alt" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Manzion+Waterfall+Grafton+Freetown">Open in Google Maps</a></div></div>
+<div>
+<h3>Filters</h3>
+<label><input type="checkbox" id="f-rest" checked> Show rest stops</label>
+<label><input type="checkbox" id="f-water" checked> Show water checkpoints</label>
+<label>Difficulty level</label><div class="row" id="diff"></div>
+<div class="card" style="margin-top:1rem"><h3>Waterfall conditions</h3>
+<dl><dt>Water level</dt><dd id="cl"></dd><dt>Weather</dt><dd id="cw"></dd><dt>Hike</dt><dd id="hk">Easy · 50 min</dd></dl></div>
+<div class="card" style="margin-top:1rem"><h3>Trail progress</h3><div id="tp"></div></div>
+<h3 style="margin-top:1rem">Legend</h3>
+<p class="sans" style="font-size:.9rem;margin:0">● Trail stop &nbsp; ◆ Rest stop &nbsp; ▲ Water checkpoint<br><span style="color:var(--mute)">Hover or tap a marker for a preview and walking time.</span></p>
+<div class="card" style="margin-top:1rem"><h3>Emergency</h3><p class="sans" style="margin:0">Local emergency hotline<br><b>[HOTLINE NUMBER]</b></p></div>
+</div></div></section>
+</main>
+
+<footer><div>
+<div style="display:block;padding:0"><h3>Quick links</h3><a href="index.html">Home</a><a href="explore.html">Explore Trail</a><a href="guide.html">Book Guide</a><a href="about.html">About</a><a href="contact.html">Contact</a><button class="chip" id="bt" type="button" style="margin-top:.6rem">Back to top ↑</button></div>
+<div style="display:block;padding:0"><h3>Emergency contact</h3><div id="fh"></div></div>
+<div style="display:block;padding:0"><h3>Grafton community notice</h3><span>Please carry out all rubbish and respect village land.</span>
+<details id="fn"><summary>Trail rules</summary><ul><li>Stay on marked paths.</li><li>No fires, glass or loud music.</li><li>Do not swim when the water is high.</li></ul></details>
+<form id="nf" novalidate><label for="ne" style="margin-top:.4rem">Get trail notices by email</label><div class="row" style="flex-wrap:nowrap"><input type="email" id="ne" autocomplete="email" placeholder="you@example.com"><button class="btn" type="submit">Subscribe</button></div><div class="err" id="ne-e"></div><div class="sans" id="ns" role="status" style="color:var(--green);font-size:.85rem"></div></form></div>
+<div style="display:block;padding:0"><h3>Social</h3><div class="soc" style="display:flex;padding:0;margin:0">
+<a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8z" fill="currentColor"/></svg></a>
+<a href="https://x.com/" target="_blank" rel="noopener" aria-label="X (Twitter)" title="X (Twitter)"><svg viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg></a>
+<a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".8" fill="currentColor"/></svg></a>
+<a href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="M10 9v6l5-3z" fill="var(--soft)"/></svg></a>
+<a href="https://www.tiktok.com/" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.4 2.6 2 4.2 5 4.5"/></svg></a>
+</div><span class="sans" style="font-size:.85rem;color:var(--mute)">Follow Eco Adventure Grafton</span></div>
+</div></footer>
+
+<script src="js/common.js"></script>
+<script src="js/explore.js"></script>
+</body>
+</html>
