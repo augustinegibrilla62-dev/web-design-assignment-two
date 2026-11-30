@@ -78,6 +78,8 @@ This is a front-end demo. There is no server.
 - The QR pass is a decorative code made from the booking reference. It is not a scannable ticket.
 - The contact form opens the visitor's email app once a real email address is set in `CONTACT`. Until then it offers a Copy message button.
 - Taking real bookings or payments needs a backend, such as a booking service, a form service or your own server.
+## screenshort
+
 
 ## Put it online
 
