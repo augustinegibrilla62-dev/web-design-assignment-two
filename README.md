@@ -79,6 +79,11 @@ This is a front-end demo. There is no server.
 - The contact form opens the visitor's email app once a real email address is set in `CONTACT`. Until then it offers a Copy message button.
 - Taking real bookings or payments needs a backend, such as a booking service, a form service or your own server.
 ## screenshort
+<img width="1349" height="3923" alt="Screenshot 2026-11-30 at 15-15-35 Eco Adventure Grafton" src="https://github.com/user-attachments/assets/90e63c0c-e692-4909-acaa-d9eaa8c839db" />
+<img width="1349" height="1724" alt="Screenshot 2026-11-30 at 15-20-22 Eco Adventure Grafton" src="https://github.com/user-attachments/assets/b761e4f3-a80e-4f3f-acb1-1f22571b60b3" />
+<img width="1349" height="1579" alt="Screenshot 2026-11-30 at 15-19-47 Eco Adventure Grafton" src="https://github.com/user-attachments/assets/881b48e1-2c04-462d-bea5-1cfbb26b4954" />
+<img width="1349" height="1414" alt="Screenshot 2026-11-30 at 15-20-32 Eco Adventure Grafton" src="https://github.com/user-attachments/assets/bba36d95-432c-4ca1-89f7-c27402176bf4" />
+<img width="1349" height="1579" alt="Screenshot 2026-11-30 at 15-19-47 Eco Adventure Grafton" src="https://github.com/user-attachments/assets/2e6c711d-d2de-495e-8bff-eef066328a86" />
 
 
 ## Put it online
